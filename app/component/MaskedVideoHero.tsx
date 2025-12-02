@@ -5,7 +5,7 @@ import { motion, useAnimation } from "framer-motion";
 const MaskedVideoHero = () => {
   const [isEntered, setIsEntered] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const controls = useAnimation();
+  const videoWrapper = useAnimation();
 
   const handleEnter = () => {
     setIsEntered(true);
@@ -13,16 +13,20 @@ const MaskedVideoHero = () => {
 
   useEffect(() => {
     if (isEntered) {
-      controls.start({
-        clipPath: `path("M 0 0 L ${window.innerWidth} 0 L ${window.innerWidth} ${window.innerHeight} L 0 ${window.innerHeight} Z")`,
-        backgroundColor: "#995435",
-        transition: { duration: 1, ease: [0.76, 0, 0.24, 1] },
-      });
-      if (videoRef.current) {
-        videoRef.current.pause();
-      }
+      videoWrapper.start({
+        scaleX: 10,
+        scaleY: 5,
+        transition: { duration: 1, delay: 0.8, ease: "easeInOut" },
+      })
     }
-  }, [isEntered, controls]);
+  }, [isEntered, videoWrapper]);
+
+  useEffect(() => {
+    videoWrapper.start({
+      scale: 1,
+      opacity: 1,
+    });
+  }, [videoWrapper]);
 
   return (
     <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-8 overflow-hidden">
@@ -30,11 +34,12 @@ const MaskedVideoHero = () => {
         <motion.div
           className="relative w-[300px] h-[400px] sm:w-[300px] sm:h-[600px] overflow-hidden mb-8"
           style={{
-            clipPath: 'path("M 0 200 C 0 0 300 0 300 200 L 300 600 L 0 600 Z")'
+            clipPath: 'path("M 0 200 C 0 0 300 0 300 200 L 300 600 L 0 600 Z")',
+            backgroundColor: "#2c1613"
           }}
           initial={{ scale: 0, opacity: 0 }}
-          animate={controls}
           transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
+          animate={videoWrapper}
         >
           <motion.video
             ref={videoRef}

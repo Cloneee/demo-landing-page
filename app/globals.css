@@ -55,8 +55,8 @@
 }
 
 .swipe {
-    border-radius: 1vw;
-    padding: 0.2em 2em;
+  border-radius: 1vw;
+  padding: 0.2em 2em;
   box-sizing: border-box;
   position: relative;
   -webkit-appearance: none;
@@ -76,7 +76,7 @@
   text-decoration: none;
   color: #000;
   transition: all 0.1s ease-in-out;
-    font-family: Georgia, serif;
+  font-family: Georgia, serif;
 }
 .swipe:hover a {
   color: #fff;
@@ -90,10 +90,9 @@
   width: 200%;
   background: #995435;
   transition: all 0.35s ease-in-out;
-  z-index: 0;
   height: 0;
   transform: translateY(-100%);
-    z-index: -1;
+  z-index: -1;
 }
 .swipe:hover::before {
   transform: translateY(0);
