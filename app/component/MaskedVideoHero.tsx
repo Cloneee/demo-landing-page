@@ -3,16 +3,17 @@ import React from "react";
 import { motion } from "framer-motion";
 
 const MaskedVideoHero = () => {
-  const masking = <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style={{ position: 'absolute' }}><defs><clipPath id="idClipMagic" clipPathUnits="objectBoundingBox"><path d="M0,1 L0,0.2 Q0.5,-0.2 1,0.2 L1,1 Z"></path></clipPath></defs></svg>
+  // const masking = <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style={{ position: 'absolute' }}><defs><clipPath id="idClipMagic" clipPathUnits="objectBoundingBox"><path d="M0,1 L0,0.2 Q0.5,-0.2 1,0.2 L1,1 Z"></path></clipPath></defs></svg>
 
   return (
     <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-8 overflow-hidden">
-      {masking}
+      {/*{masking}*/}
       <div className="flex flex-col items-center justify-center w-full max-w-sm sm:max-w-md lg:max-w-lg">
         <motion.div
-          className="relative w-[300px] h-[400px] sm:w-[350px] sm:h-[450px] overflow-hidden mb-8"
+          className="relative w-[300px] h-[400px] sm:w-[300px] sm:h-[600px] overflow-hidden mb-8"
           style={{
-            clipPath: 'url(#idClipMagic)',
+            // clipPath: 'url(#idClipMagic)',
+            clipPath: 'path("M 0 200 C 0 0 300 0 300 200 L 300 600 L 0 600 Z")'
           }}
           initial={{ scale: 0, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
@@ -27,7 +28,8 @@ const MaskedVideoHero = () => {
             playsInline
           />
         </motion.div>
-
+      </div>
+      <div className="flex flex-col items-center justify-center w-full">
         {/* --- Text Content --- */}
         <motion.div
           className="text-center"
@@ -50,12 +52,12 @@ const MaskedVideoHero = () => {
 
         {/* --- Enter Button --- */}
         <motion.button
-          className="mt-8 px-6 py-2 border border-white text-white text-sm tracking-widest font-sans uppercase bg-transparent hover:bg-white hover:text-black transition duration-300"
+          className="swipe up"
           initial={{ y: 50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 1, ease: [0.76, 0, 0.24, 1], delay: 0.7 }}
         >
-          Enter
+          <a href="#">Enter</a>
         </motion.button>
 
         {/* --- Sound Text --- */}

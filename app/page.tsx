@@ -1,65 +1,78 @@
-import Image from "next/image";
+"use client"
+
+import MaskedVideoHero from "@/app/component/MaskedVideoHero";
+import { useEffect, useRef } from "react";
+import * as rebound from "rebound";
+
 
 export default function Home() {
+  const circleRef = useRef<HTMLElement | null>(null);
+  const springSystemRef = useRef<rebound.SpringSystem | null>(null);
+  const springXRef = useRef<rebound.Spring | null>(null);
+  const springYRef = useRef<rebound.Spring | null>(null);
+
+  useEffect(() => {
+    springSystemRef.current = new rebound.SpringSystem();
+    springXRef.current = springSystemRef.current.createSpring(100, 10);
+    springYRef.current = springSystemRef.current.createSpring(100, 10);
+
+    const springX = springXRef.current;
+    const springY = springYRef.current;
+
+    const updatePosition = () => {
+      if (circleRef.current) {
+        const x = springX.getCurrentValue();
+        const y = springY.getCurrentValue();
+        circleRef.current.style.transform = `translate3d(${x}px, ${y}px, 0px)`;
+      }
+      requestAnimationFrame(updatePosition);
+    };
+
+    requestAnimationFrame(updatePosition);
+
+    return () => {
+      springSystemRef.current?.removeAllListeners();
+      springSystemRef.current = null;
+    };
+  }, []);
+
+  const moveTo = (x: number, y: number) => {
+    if (springXRef.current && springYRef.current) {
+      springXRef.current.setEndValue(x);
+      springYRef.current.setEndValue(y);
+    }
+  };
+
+  useEffect(() => {
+    const el = document.querySelector('.circle') as HTMLElement | null
+    if (el) {
+      circleRef.current = el;
+    }
+
+    const mouseMoveEvent = (e: MouseEvent) => {
+      moveTo(e.clientX, e.clientY);
+    };
+    const touchMoveEvent = (e: TouchEvent) => {
+      moveTo(e.touches[0].clientX, e.touches[0].clientY);
+    };
+
+    document.addEventListener('mousemove', mouseMoveEvent);
+    document.addEventListener('touchmove', touchMoveEvent);
+
+    return () => {
+      document.removeEventListener('mousemove', mouseMoveEvent);
+      document.removeEventListener('touchmove', touchMoveEvent);
+    };
+  }, []);
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <section id="canvas">
+        <div className="circle">
+          <div className="cursor-inner">
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+      <MaskedVideoHero />
+    </>
   );
 }
